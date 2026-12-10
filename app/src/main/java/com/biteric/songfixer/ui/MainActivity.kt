@@ -13,12 +13,15 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import com.biteric.songfixer.SongFixerApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { AppTheme { App() } }
+        // Google's consent form where the law asks for it, then the ads SDK starts.
+        (application as SongFixerApp).ads.gatherConsent(this)
     }
 }
 

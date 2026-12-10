@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -66,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.biteric.songfixer.BatchKind
+import com.biteric.songfixer.SongFixerApp
+import com.biteric.songfixer.ads.BannerAd
 import com.biteric.songfixer.SongRepository
 import com.biteric.songfixer.data.SettingsState
 import com.biteric.songfixer.data.Song
@@ -99,16 +104,22 @@ fun App(vm: MainViewModel = viewModel()) {
         }
     }
     val context = androidx.compose.ui.platform.LocalContext.current
+    val ads = (context.applicationContext as SongFixerApp).ads
+    val adsReady by ads.ready.collectAsStateWithLifecycle()
+    val adPrivacy by ads.privacyOptionsRequired.collectAsStateWithLifecycle()
     LaunchedEffect(message) {
         message?.let {
             // After a fix: offer to play the song in BitEric to check it.
             val fixed = vm.messageSongId?.let { id -> songs.firstOrNull { s -> s.id == id } }
+            val endsBatch = vm.messageEndsBatch
             val result = snackbar.showSnackbar(it, actionLabel = if (fixed != null) "Play" else null, duration = androidx.compose.material3.SnackbarDuration.Long)
             if (result == androidx.compose.material3.SnackbarResult.ActionPerformed && fixed != null) {
                 // The row may have changed (renamed): play the current file.
                 songs.firstOrNull { s -> s.id == fixed.id }?.let { s -> playInBitEric(context, s) }
             }
             vm.messageShown()
+            // A batch finished and its result has been read: now and then, a full-screen ad.
+            if (endsBatch) (context as? android.app.Activity)?.let(ads::onBatchFinished)
         }
     }
 
@@ -125,6 +136,7 @@ fun App(vm: MainViewModel = viewModel()) {
             onPickFolder = { pickFolder.launch(null) },
             onRecheckAll = { vm.recheckAll(); showSettings = false },
             onRetryFailed = { vm.retryFailed(); showSettings = false },
+            onOpenAdPrivacy = if (adPrivacy) ({ (context as? android.app.Activity)?.let(ads::showPrivacyOptions) }) else null,
         )
         return
     }
@@ -139,6 +151,12 @@ fun App(vm: MainViewModel = viewModel()) {
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
+        // The banner sits under the song list (not on the welcome screen), above the navigation bar.
+        bottomBar = {
+            if (adsReady && settings.folderUri != null) {
+                BannerAd(Modifier.windowInsetsPadding(WindowInsets.navigationBars))
+            }
+        },
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             if (settings.folderUri == null) {

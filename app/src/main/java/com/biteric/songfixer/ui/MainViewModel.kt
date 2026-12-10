@@ -128,7 +128,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 watchedBatches += info.id
             } else if (watchedBatches.remove(info.id)) {
                 when (info.state) {
-                    WorkInfo.State.SUCCEEDED -> info.outputData.getString(BatchWorker.KEY_MESSAGE)?.let { _message.value = it }
+                    WorkInfo.State.SUCCEEDED -> info.outputData.getString(BatchWorker.KEY_MESSAGE)?.let {
+                        messageEndsBatch = true
+                        _message.value = it
+                    }
                     WorkInfo.State.CANCELLED -> _message.value = (kindOf(info)?.doing ?: "Fixing") + " stopped"
                     else -> _message.value = (kindOf(info)?.doing ?: "Fixing") + " stopped by an error"
                 }
@@ -141,10 +144,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** The song the current message is about, when it can be played to check it (after a fix). */
     var messageSongId: Long? = null
         private set
+    /** The current message says a batch finished: once it's read, a natural pause for an ad. */
+    var messageEndsBatch = false
+        private set
 
     fun messageShown() {
         _message.value = null
         messageSongId = null
+        messageEndsBatch = false
     }
 
     private val _busy = MutableStateFlow(false)
