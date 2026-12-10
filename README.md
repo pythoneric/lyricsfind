@@ -43,6 +43,39 @@ adb shell am instrument -w -e class com.biteric.songfixer.DeviceTest com.biteric
 (98.9% equal bits on a Galaxy S26 Ultra) and writes tags. `LiveCheckTest` is opt-in
 (`-e live 1`): it checks the folder chosen in the app against the real services and logs the results.
 
+## Ads
+
+Song Fixer shows AdMob ads: a banner under the song list and, now and then, a full-screen ad after a
+batch (Fix sure ones, Add lyrics, Normalize…) finishes and its result has been read: never in the
+first 2 minutes, at most one every 4 minutes (`ads/AdPacing.kt`). In the EEA, the UK and Switzerland,
+Google's consent form (UMP) asks first; Settings → Ads → Ad privacy choices reopens it.
+
+- Release builds take the real AdMob IDs from `admob.properties` in the project root (keys `appId`,
+  `bannerId`, `interstitialId`; not secret, the IDs are inside every APK). Debug builds always show
+  Google's test ads: tapping your own real ads can get the AdMob account suspended.
+- `Ads.TEST_DEVICE_IDS`: the developer's phones, as the hashes the Ads SDK logs
+  (`adb logcat | grep setTestDeviceIds`). They depend on the signing key; the ones listed are for
+  release builds signed with `songfixer-release.jks`.
+- Privacy policy: [store/privacy-policy.html](store/privacy-policy.html), published at
+  https://pythoneric.github.io/song-fixer/privacy.html (from the public repo `pythoneric/pythoneric.github.io`;
+  copy it there again when it changes). AdMob's GDPR consent message links to it.
+
+## Release signing
+
+Release builds are signed with `songfixer-release.jks` (alias `songfixer`, PKCS12, RSA 4096) when
+`keystore.properties` sits in the project root:
+
+```
+storeFile=songfixer-release.jks
+storePassword=...
+keyAlias=songfixer
+keyPassword=...
+```
+
+Both files are git-ignored. Keep a backup of both somewhere safe: Play only accepts updates signed
+with the same key, and a lost key or password can't be recovered. Without `keystore.properties` the
+release APK comes out unsigned.
+
 ## Credits
 
 Chromaprint (MIT; its resampler is from FFmpeg, LGPL 2.1), AcoustID, MusicBrainz (CC0 data),

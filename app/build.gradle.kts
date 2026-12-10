@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -7,6 +8,27 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+}
+
+// Google's test ads. Debug builds always use them: tapping your own real ads can get the AdMob
+// account suspended.
+val testAdmob = mapOf(
+    "appId" to "ca-app-pub-3940256099942544~3347511713",
+    "bannerId" to "ca-app-pub-3940256099942544/9214589741",
+    "interstitialId" to "ca-app-pub-3940256099942544/1033173712",
+)
+// Release builds take the real AdMob IDs from admob.properties when it exists. See README.
+val admobProps = Properties().apply {
+    val f = rootProject.file("admob.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun admob(key: String, release: Boolean) =
+    (if (release) admobProps.getProperty(key) else null) ?: testAdmob.getValue(key)
+
+// Release signing is read from keystore.properties (git-ignored) when it exists. See README.
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -22,11 +44,31 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystoreProps.isNotEmpty()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = admob("appId", release = false)
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"${admob("bannerId", release = false)}\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admob("interstitialId", release = false)}\"")
+        }
         release {
+            manifestPlaceholders["admobAppId"] = admob("appId", release = true)
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"${admob("bannerId", release = true)}\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admob("interstitialId", release = true)}\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 
@@ -65,6 +107,7 @@ android.applicationVariants.all {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(libs.play.services.ads)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

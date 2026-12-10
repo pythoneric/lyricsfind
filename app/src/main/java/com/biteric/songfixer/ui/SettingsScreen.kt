@@ -47,6 +47,8 @@ fun SettingsScreen(
     onPickFolder: () -> Unit,
     onRecheckAll: () -> Unit,
     onRetryFailed: () -> Unit,
+    /** Opens Google's ad consent choices; null when the user's region doesn't need them. */
+    onOpenAdPrivacy: (() -> Unit)? = null,
 ) {
     val uri = LocalUriHandler.current
     Scaffold(
@@ -120,6 +122,17 @@ fun SettingsScreen(
                 modifier = Modifier.padding(top = 4.dp),
             )
 
+            if (onOpenAdPrivacy != null) {
+                Heading("Ads")
+                OutlinedButton(onClick = onOpenAdPrivacy) { Text("Ad privacy choices") }
+                Text(
+                    "Change whether ads may use your data to be personalized.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+
             Heading("About")
             Text(
                 "Song Fixer ${BuildConfig.VERSION_NAME}\n\n" +
@@ -127,7 +140,7 @@ fun SettingsScreen(
                     "Song data: MusicBrainz (musicbrainz.org, CC0). Covers: Cover Art Archive (coverartarchive.org). Lyrics: LRCLIB (lrclib.net). " +
                     "Tag writing: jaudiotagger (LGPL 2.1).\n\n" +
                     "Song Fixer sends each song's fingerprint and length to AcoustID, and song names to MusicBrainz and LRCLIB. " +
-                    "It never uploads your music files.",
+                    "It never uploads your music files. The app shows ads from Google AdMob, which collects device data to show them.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

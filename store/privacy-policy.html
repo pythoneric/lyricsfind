@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song Fixer Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1a1a1a; --muted: #555; --bg: #fff; --rule: #ddd; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e8; --muted: #aaa; --bg: #121212; --rule: #333; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 4rem; }
+  h1 { font-size: 1.9rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.2rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  .date { color: var(--muted); margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Song Fixer Privacy Policy</h1>
+<p class="date">Effective December 10, 2026</p>
+
+<p>Song Fixer is an Android app that identifies the songs in a music folder you choose, then fixes
+their names and tags and can add lyrics and covers. This policy explains what the app does with
+your information.</p>
+
+<p><strong>In short: your music files never leave your device.</strong> Song Fixer has no
+accounts, analytics or crash reporting. To identify songs it sends audio fingerprints and song
+names to free music databases (see Song lookups below). The app shows ads from Google AdMob, and
+Google collects some device data to show them (see Ads below).</p>
+
+<h2>What the app reads and changes on your device</h2>
+<ul>
+  <li><strong>The music folder you pick</strong>, and only that folder: Android asks you to choose
+    it and grant access. Song Fixer reads the audio files and their tags there.</li>
+  <li>When you fix a song, Song Fixer <strong>writes its tags</strong> (title, artist, album, year,
+    lyrics, cover, loudness) and can <strong>rename</strong> the file. When you trim silence, it
+    keeps the untrimmed original in the app's private storage until you delete it in Settings.</li>
+  <li>What it found for each song, and your settings (including your AcoustID key), are stored in
+    the app's private storage on your device. Android backup is turned off for the app, so none of
+    this is copied to your Google account.</li>
+</ul>
+
+<h2>Song lookups</h2>
+<p>To identify a song and find what's missing, Song Fixer contacts these free services. Each
+request also carries your IP address, as any internet request does, and names the app (Song Fixer
+and its version). Nothing is sent about the rest of your library.</p>
+<table>
+  <tr><th>Service</th><th>What it receives</th></tr>
+  <tr><td><a href="https://acoustid.org">AcoustID</a></td><td>The song's audio fingerprint (a short code computed on your device from the sound, not the audio itself), its length, and your AcoustID key. Only when you've added a key.</td></tr>
+  <tr><td><a href="https://musicbrainz.org">MusicBrainz</a></td><td>Song titles, artists and album names, and MusicBrainz IDs of recordings, albums and artists, to get the song's details and genre.</td></tr>
+  <tr><td><a href="https://coverartarchive.org">Cover Art Archive</a></td><td>The MusicBrainz ID of the album, to download its cover.</td></tr>
+  <tr><td><a href="https://lrclib.net">LRCLIB</a></td><td>The song's title, artist, album and length, or the words you type in Find lyrics.</td></tr>
+</table>
+<p>These services handle requests under their own privacy policies.</p>
+
+<h2>Lyrics browser</h2>
+<p>If you tap Genius, Musixmatch or AZLyrics in a song's sheet, Song Fixer opens that site inside
+the app with the song's name as the search. Those sites see your visit as from any browser and may
+set cookies and show their own ads, under their own privacy policies. Song Fixer only keeps the
+text you choose to use.</p>
+
+<h2>Ads</h2>
+<p>Song Fixer shows ads served by Google AdMob: a banner under the song list and, now and then, a
+full-screen ad after a batch of fixes finishes. To show and measure ads and to prevent fraud,
+Google's ads software on your device collects and sends to Google:</p>
+<ul>
+  <li>your device's advertising ID and other device identifiers,</li>
+  <li>your approximate location, derived from your IP address,</li>
+  <li>device and app information (model, operating system, language, app version) and how you
+    interact with the ads.</li>
+</ul>
+<p>Song Fixer sends Google nothing about your music or your songs. In the European Economic Area,
+the UK and Switzerland, and wherever the law asks for it, the app asks first whether ads may use
+your data to be personalized; you can change your answer at any time in Settings → Ads → Ad
+privacy choices. You can also reset or delete your advertising ID in your device's settings.
+Google handles this data under
+<a href="https://policies.google.com/technologies/partner-sites">How Google uses information from
+sites or apps that use its services</a> and
+<a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+
+<h2>Playing a song in BitEric</h2>
+<p>After a fix, "Play" opens the song in the BitEric music player, if it is installed. The file
+stays on your device.</p>
+
+<h2>Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Why</th></tr>
+  <tr><td>Access to the folder you pick</td><td>Read your songs and write the fixes.</td></tr>
+  <tr><td>Internet access</td><td>Look songs up (see Song lookups), the lyrics browser, and load ads.</td></tr>
+  <tr><td>Notifications</td><td>Show progress while songs are checked or fixed in the background.</td></tr>
+  <tr><td>Foreground service (data sync)</td><td>Keep checking and fixing when you leave the app.</td></tr>
+  <tr><td>Advertising ID</td><td>Used by Google's ads software to show and measure ads.</td></tr>
+</table>
+
+<h2>Children</h2>
+<p>Song Fixer is not directed at children under 13. The app itself does not collect personal
+information from anyone; the ads are provided by Google as described above.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:biteric.python@gmail.com">biteric.python@gmail.com</a></p>
+</main>
+</body>
+</html>
