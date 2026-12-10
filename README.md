@@ -60,6 +60,22 @@ Google's consent form (UMP) asks first; Settings → Ads → Ad privacy choices 
   https://pythoneric.github.io/song-fixer/privacy.html (from the public repo `pythoneric/pythoneric.github.io`;
   copy it there again when it changes). AdMob's GDPR consent message links to it.
 
+## Release signing
+
+Release builds are signed with `songfixer-release.jks` (alias `songfixer`, PKCS12, RSA 4096) when
+`keystore.properties` sits in the project root:
+
+```
+storeFile=songfixer-release.jks
+storePassword=...
+keyAlias=songfixer
+keyPassword=...
+```
+
+Both files are git-ignored. Keep a backup of both somewhere safe: Play only accepts updates signed
+with the same key, and a lost key or password can't be recovered. Without `keystore.properties` the
+release APK comes out unsigned.
+
 ## Credits
 
 Chromaprint (MIT; its resampler is from FFmpeg, LGPL 2.1), AcoustID, MusicBrainz (CC0 data),
