@@ -131,9 +131,12 @@ class Ads(context: Context, private val scope: CoroutineScope) {
     companion object {
         /**
          * Hashed device IDs the Ads SDK logs as `setTestDeviceIds(...)` (`adb logcat | grep setTestDeviceIds`).
-         * They depend on the signing key, so add them once release builds are signed with the
-         * release key.
+         * They depend on the signing key: these are for release builds signed with
+         * songfixer-release.jks.
          */
-        val TEST_DEVICE_IDS: List<String> = emptyList()
+        val TEST_DEVICE_IDS: List<String> = listOf(
+            "AF92106CD02E51E1244771AE27301EBA", // Galaxy Z Fold7
+            "2185A65811534EE45B44EE63A334AB8F", // Galaxy S26 Ultra
+        )
     }
 }

@@ -54,8 +54,8 @@ Google's consent form (UMP) asks first; Settings → Ads → Ad privacy choices 
   `bannerId`, `interstitialId`; not secret, the IDs are inside every APK). Debug builds always show
   Google's test ads: tapping your own real ads can get the AdMob account suspended.
 - `Ads.TEST_DEVICE_IDS`: the developer's phones, as the hashes the Ads SDK logs
-  (`adb logcat | grep setTestDeviceIds`). They depend on the signing key, so add them once release
-  builds are signed with the release key.
+  (`adb logcat | grep setTestDeviceIds`). They depend on the signing key; the ones listed are for
+  release builds signed with `songfixer-release.jks`.
 - Privacy policy: [store/privacy-policy.html](store/privacy-policy.html), published at
   https://pythoneric.github.io/song-fixer/privacy.html (from the public repo `pythoneric/pythoneric.github.io`;
   copy it there again when it changes). AdMob's GDPR consent message links to it.
