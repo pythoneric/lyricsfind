@@ -293,8 +293,12 @@ class SongWriter(private val context: Context) {
     }
 
     companion object {
-        /** Formats jaudiotagger can write. */
-        val TAGGABLE = setOf("mp3", "m4a", "mp4", "flac", "ogg", "wav", "wma", "aif", "aiff")
+        /**
+         * Formats jaudiotagger can write. Not WAV (this jaudiotagger's WAV writer writes nothing,
+         * so every WAV fix failed its read-back check) nor AIFF (no writer at all): those get
+         * renamed, and lyrics go in a .lrc file. WavTaggingTest fails if that changes.
+         */
+        val TAGGABLE = setOf("mp3", "m4a", "mp4", "flac", "ogg", "wma")
 
         /** Formats whose tags can hold ReplayGain values here (ID3v2, MP4, FLAC/Vorbis comments); not WAV, WMA or AIFF. */
         val VOLUME_TAGGABLE = setOf("mp3", "m4a", "mp4", "flac", "ogg")
